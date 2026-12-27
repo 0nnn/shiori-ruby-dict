@@ -10,6 +10,18 @@ from pathlib import Path
 from minhash import compute_minhash, encode_hex
 
 LRC_TS_RE = re.compile(r"\[[^\]]*\]|<[^>]*>")
+CREDIT_LINE_RE = re.compile(
+    r"^[\s【\[(（「『《〈—–\-·•*※]*"
+    r"(?:作词|作詞|填词|填詞|词曲|詞曲|作曲|编曲|編曲|作编曲|作編曲|演唱|原唱|翻唱|主唱|歌唱|和声|和聲|"
+    r"制作人|製作人|制作|製作|出品|监制|監製|录音|錄音|混音|母带|母帶|后期|後期|翻译|翻譯|译词|譯詞|"
+    r"吉他|贝斯|貝斯|钢琴|鋼琴|键盘|鍵盤|弦乐|弦樂|鼓|"
+    r"ボーカル|コーラス|演奏|ギター|ベース|ドラム|ピアノ|キーボード|ストリングス|"
+    r"ミックス|ミキシング|マスタリング|レコーディング|プロデュース|プロデューサー|イラスト|動画|翻訳|訳詞|歌詞|"
+    r"lyrics|lyricist|words|music|composer|arranger|arranged|vocal|vocals|singer|producer|mix|mixing|mastering|"
+    r"[词詞曲歌唄])"
+    r"(?:\s*[/／、,&＆·・+]\s*\S+)*\s*[:：=—–/／]\s*",
+    re.IGNORECASE,
+)
 
 
 def strip_lrc_markup(raw: str) -> list[str]:
@@ -19,8 +31,9 @@ def strip_lrc_markup(raw: str) -> list[str]:
         if not trimmed or trimmed.lower().startswith(("[ruby:", "[furi:", "[#ruby:", "[#furi:")):
             continue
         clean = LRC_TS_RE.sub("", trimmed).strip()
-        if clean:
-            lines.append(clean)
+        if not clean or CREDIT_LINE_RE.match(clean):
+            continue
+        lines.append(clean)
     return lines
 
 
