@@ -38,3 +38,16 @@ Shiori 播放器的社区日语歌词注音（Furigana / Ruby）词库与无原�
    python3 scripts/build_index.py
    ```
 4. 提交 PR，GitHub Actions 会自动校验格式并在合入 `main` 后更新 `dist/index.min.json`。
+   - 贡献规范：请勿在 PR 或词条中包含完整歌词行、译文或 `.lrc` 文件，上下文锚点仅保留用于消歧的 1–3 个字符。
+
+## 版权声明与移除通道 / Copyright & Takedown
+
+- 本仓库仅收录公开曲目元数据、单向不可逆指纹与孤立词汇读音映射，**不托管、不分发任何受版权保护的歌词原文、音频或译文**，仅供个人非商业学习与本地播放器注音辅助使用。
+- 如权利人认为本仓库中的任何条目侵犯了您的合法权益，请提交 [Issue](https://github.com/0nnn/shiori-ruby-dict/issues) 说明对应曲目与文件，我们将在核实后第一时间移除。
+
+> This repository stores only factual track metadata, irreversible MinHash fingerprints, and isolated word-to-kana reading entries. It does **not** host or distribute copyrighted lyrics, translations, or audio files. If you are a rights holder and would like any entry removed, please open an [Issue](https://github.com/0nnn/shiori-ruby-dict/issues) and it will be taken down promptly.
+
+## 许可协议 / License
+
+本仓库词库数据采用 [Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)](LICENSE) 协议发布，允许在署名且非商业用途的前提下自由使用、分享与修改。
+
